@@ -16,7 +16,7 @@ return new class extends Migration
         
             $table->id();
             $table->string('title', 255)->notNullable()->unique();
-            $table->text('description', 255)->notNullable();
+            $table->text('description')->notNullable();
             $table->date('deadline')->nullable();
             $table->boolean('done')->default(false);
             $table->timestamps();
