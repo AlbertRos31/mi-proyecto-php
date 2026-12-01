@@ -40,6 +40,7 @@ Route::get('/crear-empleado', function () {
     ]);
 
     return 'Empleado creado';
+    //Para crear: http://localhost:8080/crear-empleado
 });
 
 Route::get('/eliminar-empleado/{id}', function (int $id) {
@@ -52,4 +53,5 @@ Route::get('/eliminar-empleado/{id}', function (int $id) {
     $employee->delete();
 
     return "Empleado con ID {$id} eliminado.";
+    //Para eliminar: http://localhost:8080/eliminar-empleado/ID
 });
