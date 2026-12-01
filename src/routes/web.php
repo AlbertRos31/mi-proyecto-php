@@ -31,13 +31,25 @@ Route::get('/eliminar-nota', function () {
 
 Route::get('/crear-empleado', function () {
     Employee::create([
-        'emp_id' => 900001,
-        'emp_firstname' => 'Ana',
-        'emp_lastname' => 'García',
-        'emp_birth_date' => '1995-04-12',
-        'emp_hire_date' => '2024-06-01',
-        'salary' => 35000.00,
+        'emp_id' => 1,
+        'emp_firstname' => 'Albert',
+        'emp_lastname' => 'Ros',
+        'emp_birth_date' => '2006-03-31',
+        'emp_hire_date' => '2026-12-01',
+        'salary' => 30000.00,
     ]);
 
     return 'Empleado creado';
+});
+
+Route::get('/eliminar-empleado/{id}', function (int $id) {
+    $employee = Employee::find($id);
+
+    if (!$employee) {
+        return "No se encontró un empleado con ID {$id}.";
+    }
+
+    $employee->delete();
+
+    return "Empleado con ID {$id} eliminado.";
 });
