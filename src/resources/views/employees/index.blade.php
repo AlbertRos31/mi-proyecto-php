@@ -22,13 +22,13 @@
     </style>
 </head>
 <body>
-    <h1>Listado de empleados</h1>
+    <h1>Listado de empleados de la Empresa de Albert</h1>
 
     @if ($employees->isEmpty())
         <p>No hay empleados que cumplan el criterio.</p>
     @else
         <table>
-            <caption>Total de registros: {{ $employees->count() }}</caption>
+            <caption>Total de registros en la empresa AlbertSL: {{ $employees->count() }}</caption>
             <thead>
                 <tr>
                     <th>ID</th>
