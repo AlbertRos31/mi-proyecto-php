@@ -7,6 +7,8 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\RecursoController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\NoteController;
+use App\Http\Controllers\ProductController;
+
 
 Route::view('/', 'landing.index')->name('index');
 Route::view('/about', 'landing.about')->name('about');
@@ -124,3 +126,7 @@ Route::put('/note/update/{note}', [NoteController::class, 'update'])
 
 Route::delete('/note/destroy/{note}', [NoteController::class, 'destroy'])
     ->name('note.destroy');
+
+//Crud actividad 6.2
+
+Route::resource('product', ProductController::class);
